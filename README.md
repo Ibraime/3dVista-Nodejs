@@ -1,26 +1,33 @@
 # 3dVista-Nodejs
-An example of 3d Vista with Nodejs backend.
+
+A 360° virtual tour of Lanzarote made with **3DVista Virtual Tour Pro**, connected to a **Node.js + Express** backend and a **MySQL** database. It was a project for the ITC (Instituto Tecnológico de Canarias): finding out whether a 3DVista tour could have users, reviews and messages stored in SQL, something 3DVista doesn't support by itself.
+
+> Migrated from my previous GitHub account, asoret717, which I lost access to.
+
+**Features:** registration and login (bcrypt + JWT), reviews per place, contact form, visit counter, help window, and for admins a full CRUD plus PDF reports generated with jsreport. The backend also serves the 3DVista tour and a WebGL build of [AdvancedReality](https://github.com/Ibraime/AdvancedReality).
+
+**Stack:** 3DVista (HTML/JavaScript windows inside the tour), Node.js + Express + Sequelize, jsreport, MySQL/MariaDB (XAMPP).
 
 ![image](https://user-images.githubusercontent.com/81707462/156243280-e1857c50-a52f-4f21-91ed-2bc01807f551.png)
 
 ## Description:
 
-After learning unity we have to learn how to use 3dvista and explore if its possible to connect it with nodejs mysql. 
-This is for the company ITC(Instituto tecnológico de canarias), the challenge its to make it in a really short time
-because the program has a hard license if you don't pay it. (30 days free per computer)
+After learning Unity, we had to learn how to use 3DVista and find out if it was possible to connect it to Node.js and MySQL.
+This was for the company ITC (Instituto Tecnológico de Canarias). The challenge was to do it in a really short time,
+because the program's free trial only lasts 30 days per computer.
 
-So the app will be a webpage which lets you watch some photos and 360 spaces of Lanzarote, with users that can register, login, make
-comments, send messages to the staff and register the views. Not much more because we have to learn how to do this with 3dVista there 
-isn't any tutorial for this kind of things.
+So the app will be a webpage which lets you watch some photos and 360 spaces of Lanzarote, with users that can register, login, write
+comments, send messages to the staff and count the visits. Not much more, because we had to work out how to do this with 3DVista: there
+weren't any tutorials for this kind of thing.
 
 ## Database models:
 
-The first table is used for the login and register, of the users, also for the admins with the attribute "isAdmin", because the admin
-and the users can do things than the guests that doesn't log in. The user writes texts and reviews, so they are related, in the texts
+The first table is used for the login and register, of the users, also for the admins with the attribute "isAdmin", because admins
+and users can do things that guests (who don't log in) can't. The user writes texts and reviews, so they are related, in the texts
 we save the user email apart from the id to know where to answer if needed, and in the reviews we save the username to show it in the
-reviews view, so other users can see it. Finally everyone make views, while entering each page.
+reviews view, so other users can see it. Finally, every visit to a page is counted in the views table.
 
-I will make it with XAMPP MySql.
+I made it with MySQL on XAMPP.
 
 ### E/R Model:
 ![image](https://user-images.githubusercontent.com/81707462/156243975-76131c97-082c-4cc6-80d6-e9512afe11fe.png)
@@ -29,24 +36,24 @@ I will make it with XAMPP MySql.
 
 ## User requirements:
 
-R1. Plataforma
-     
-     R1.1. La aplicación va a ser principalmente para web.
+R1. Platform
 
-R2. Va a tener cuatro funciones esenciales que va a poder realizar el usuario.
+    R1.1. The app will be mainly for the web.
 
-R3. Se puede acceder a la aplicación de tres formas: sin registrarse, registrándose como usuario y acceso para administradores.
+R2. It will have four essential features for the user.
 
-R4. El registro le permitirá al usuario acceder a otras opciones.
+R3. The app can be used in three ways: without registering, as a registered user, and as an admin.
 
-R5. Ser administrador te otorga permisos que no puede realizar un usuario habitualmente.
+R4. Registering gives the user access to more options.
 
-R6. La aplicación posee ciertas acciones que va a poder realizar el usuario o que la propia aplicación integra al tener contacto con un usuario.
+R5. Admins have permissions that regular users don't.
 
-    R6.1 . Un contador de visitas en una esquina del menú que permitirá ver cuántas visitas se ha hecho a dicha aplicación.
-    R6.2. Un apartado en el cual el usuario podrá contactar con el servicio de soporte escribiendo un mensaje.
-    R.6.3. Un apartado de reseñas en el que el usuario escribirá una reseña acerca de un paseo virtual.
-    R.6.4. Un apartado en la aplicación donde podrá registrarse un nuevo usuario o acceder si ya dispone de un registro previo.
+R6. The app has some actions that the user can do, or that the app itself does when a user visits it.
+
+    R6.1. A visit counter in a corner of the menu, showing how many visits the app has had.
+    R6.2. A section where the user can contact the support staff by writing a message.
+    R6.3. A reviews section where the user can write a review about a virtual tour.
+    R6.4. A section where a new user can register, or log in if they already have an account.
 
 
 
@@ -54,7 +61,7 @@ R6. La aplicación posee ciertas acciones que va a poder realizar el usuario o q
 
 ![image](https://user-images.githubusercontent.com/81707462/156245145-1cc9f8a4-4388-4367-934a-1e17de67db71.png)
 
-Like I said before, guests can watch reviews make views, but you need to be a logged in user to write reviews and messages. Only admins
+Like I said before, guests can read reviews and count as visits, but you need to be a logged in user to write reviews and messages. Only admins
 can manage and watch all the tables.
 
 ### UML Model:
@@ -69,9 +76,9 @@ can manage and watch all the tables.
 
 ## Description of the operation of the system and technical specifications:
 
-The frontend is made in 3dVista which you can run as a webpage, uses a nodejs backend to manage and connect to the sql database. 
+The frontend is made in 3DVista and runs as a web page; it uses a Node.js backend to connect to the SQL database.
 
-You will need to install node js and other modules in order to make it work, I will talk about it later.
+You need Node.js and some modules to make it work; see the install guide below.
 
 ## Interfaces
 
@@ -87,7 +94,7 @@ You will need to install node js and other modules in order to make it work, I w
 
 After making the app now I will show some of the usability I added.
 
-1-The app is so colorful, with the 3 colors that I repeat in the diferent pages of the project (yellow cyan and gray) as
+1-The app is very colorful, with 3 colors that I repeat in the different pages of the project (yellow cyan and gray) as
 you can see:
 
 ![image](https://user-images.githubusercontent.com/81707462/156246832-3c46d907-69b1-483d-9ec3-818a849551b1.png)
@@ -97,11 +104,11 @@ available options, its easy to guess what you could find there.
 ![image](https://user-images.githubusercontent.com/81707462/156247136-db565b16-254b-42b0-a79b-2a2267ff7fe1.png)
 
 
-3-The guests are advised to make an account if they want to use the whole usage of the app, they are informed about it.
+3-Guests are told that they need an account to use every feature of the app.
 
 ![image](https://user-images.githubusercontent.com/81707462/156436357-65d71ea8-8635-4aeb-bdcf-41f9a18b4aec.png)
 
-4-When the user starts to register, they will receive advices of what they are doing wrong.
+4-While registering, the user gets hints about what they are doing wrong.
 
 ![image](https://user-images.githubusercontent.com/81707462/156436675-8fa31330-885f-465d-8c99-ef6b66ac81da.png)
 
@@ -109,27 +116,27 @@ available options, its easy to guess what you could find there.
 
 ![image](https://user-images.githubusercontent.com/81707462/156436791-c1d3242a-e89c-44ba-b58f-38cbbeb5cb0b.png)
 
-6-Other time when he tries the log in again, he will be informed of the mistakes.
+6-When logging in, the user is told about any mistakes.
 
 ![image](https://user-images.githubusercontent.com/81707462/156437061-95acc08a-6ed0-4545-ae51-b2043677c3d8.png)
 
-7-While logged in, the app gives some options to the user, more if he is admin (reports and sql crud).
+7-While logged in, the user gets more options, and admins even more (reports and the SQL CRUD).
 
 ![image](https://user-images.githubusercontent.com/81707462/156437184-8e1f3d15-e910-4af4-aa9d-e6448f542576.png)
 
-8-Here we can see one of the reports which the admins can make to register the data.
+8-One of the PDF reports that admins can generate from the data.
 
 ![image](https://user-images.githubusercontent.com/81707462/156248850-f30f9908-8642-4626-8060-8d2696bc340f.png)
 
-9-Guests and everyone can open the help interface to learn how to use the app.
+9-Everyone, guests included, can open the help window to learn how to use the app.
 
 ![image](https://user-images.githubusercontent.com/81707462/156437293-7e5c39bc-84c4-4e96-a185-3281a4011ef8.png)
 
-10-The users can send a message to staff, with some advices to notice the errors.
+10-Users can send a message to the staff, with hints about errors.
 
 ![image](https://user-images.githubusercontent.com/81707462/156437485-b28ba23f-9120-40ae-8a94-ba0d4fc46e3a.png)
 
-11-The virtual reality has a comfortable menu, you can open and close it with just one button. Which is shown to the users, also
+11-The virtual tour has a comfortable menu that opens and closes with one button, and
 the hotspots and arrows to travel to other places have the right size and colors to be seen.
 
 ![image](https://user-images.githubusercontent.com/81707462/156249714-f5e21f45-58ef-42dd-a8b0-6cc423427ee6.png)
@@ -143,9 +150,12 @@ the hotspots and arrows to travel to other places have the right size and colors
 #### Managing the Sql Database
 
 After downloading the git repository, import the sql file to your sql manager. I use XAMPP to use the database.
-(Remember, some programs need you to create a database with the same name it is on the file, in this case..)
+(Some programs need you to create a database with the same name as in the file first, in this case:)
 
     db_galdar_3d
+
+The sample users in the SQL file don't have a usable password (I removed the original hashes before publishing). Register a new user from the app, and to make it an admin set `isAdmin` to `1` in the `users` table.
+
 XAMPP link: https://www.apachefriends.org/es/download.html
     
 ![image](https://user-images.githubusercontent.com/81707462/156250096-bf6d2636-d3f0-4cd8-8a03-10a3c964b1ab.png)
@@ -156,17 +166,12 @@ XAMPP link: https://www.apachefriends.org/es/download.html
 #### Nodejs Backend
 
 Now you have to run the backend, with visual studio code open the backend folder in the terminal and execute the following
-code to get the necessary libraries (I don't upload them to make the file shorter). In order to do this you also need to install
-node js.
+command to get the necessary libraries (they are not in the repository). You need Node.js installed.
 
 visual studio code link: https://code.visualstudio.com/download  I use the version 1.63.0
-node js link: https://nodejs.org/es/download/  I use the version 6.14.15
+Node.js: https://nodejs.org/ (I used npm 6.14.15)
 
     npm install
-    npm install cors
-    npm install jsreport
-    npm install mysql
-    npm install express
 
 And when you have everything ready run it.
 
@@ -180,13 +185,13 @@ If all went right you should see something like this in the terminal.
 
 ![image](https://user-images.githubusercontent.com/81707462/156250351-1c80df9d-e34e-4c0f-9e9c-f28370f66bd3.png)
 
-And this page for example should load (don't try with users, it's protected)
+And this page for example should load (the users route is protected, so it won't load without logging in)
 
 ![image](https://user-images.githubusercontent.com/81707462/146056451-06b8d96d-a137-407a-b44d-bc8f536cc5c1.png)
 
 #### 3dVista frontend
 
-If all went right entering this page should load the 3dVista frontend
+If everything went right, this page loads the 3DVista frontend:
 
 http://localhost:4000/web3dVista/
 
@@ -213,7 +218,7 @@ Clicking the button log in, you can access to the log in and register form. This
 
 ![image](https://user-images.githubusercontent.com/81707462/156437708-cafa0de6-387f-4ece-9779-4b772ddd27f8.png)
 
-After logging in or resgistering, you can press the new button in the same place to log out.
+After logging in or registering, you can press the new button in the same place to log out.
 
 ![image](https://user-images.githubusercontent.com/81707462/156437852-164ed123-a03c-4167-a106-4551b1b65915.png)
 
@@ -225,7 +230,7 @@ There is a counter which shows how many times the page has been used.
 
 ##### Contact
 
-The form to send a message to the staff, only ussable if you are logged in.
+The form to send a message to the staff, only usable if you are logged in.
 
 ![image](https://user-images.githubusercontent.com/81707462/156438008-be555f5c-1c34-472b-8be7-36a103c51d05.png)
 
@@ -256,9 +261,9 @@ The controls are intuitive, and the arrows and hotspots are self-explanatory jus
 
 ## Technology stack
 
-In this project I use 3dVista, nodejs and XAMPP. (And some unity but it's just a placeholder trial)
+In this project I use 3DVista, Node.js and XAMPP. (And some unity but it's just a placeholder trial)
 
-I chose nodejs to have this in common with most classmates, in case we needed help. XAMPP because im so used to it but I think
+I chose nodejs to have this in common with most classmates, in case we needed help. XAMPP because I'm used to it but I think
 I will learn more about workbench as it seems more comfortable. Finally 3dVista because it makes virtual tours much easier to make.
 
 ![image](https://user-images.githubusercontent.com/81707462/156252031-126d55fb-488a-4216-9d90-0436e5ac287a.png)
@@ -267,29 +272,29 @@ I will learn more about workbench as it seems more comfortable. Finally 3dVista 
 
 ## Technology comparison
 
-The company told us to use 3dVista instead of unity, it made the part of the tour so easier that I think that most people
-without experience could have made, but the important part of joining sql and code was so limited, you can only use html javascript
-in windows on top of the program, that can't affect 3dvista actions, and had to use local storage to try things, but I don't think it's
-that save or proffesional to manager accounts with it, I will have to find a different way in the future.
+The company told us to use 3dVista instead of unity, it made the tour itself so easy that I think most people
+without experience could do it. But joining SQL and code was very limited: you can only use HTML and JavaScript
+in windows on top of the tour, which can't trigger 3DVista actions, so I had to use local storage to pass data around. I don't think that's
+safe or professional enough to manage accounts with, so I'd look for a different way in the future.
 
 ![image](https://user-images.githubusercontent.com/81707462/156253840-fb394fe6-32ed-4c43-ad10-a1b81c411729.png)
 
 ## Repositories
 
-I think github is more confortable now, even with 4 branches now.
+GitHub feels more comfortable now, even with 4 branches (master, develop, feature and release).
 
 ![image](https://user-images.githubusercontent.com/81707462/156252675-ce06f8a5-e765-4581-9172-7229c860b0ca.png)
 
 ## Planification
 
 We had some personal problems at the start, and learning how to use sql with 3dVista without any tutorial or help, just some from the company itself. So
-we started so late the project, so to be honest I couldn't finish it in the perfect way I wanted it, it has some appearance mistakes but its more than enough.
+we started the project late, and to be honest I couldn't finish it in the perfect way I wanted it, it has some appearance mistakes but it's more than enough.
 
-We had to plan what to make each day to finish it at time, and the trial of 30 days already expired in our main computers so I could only work at classes, until the
-lasts days where I discovered that I could use a virtual machine to use 3dVista, it goes so slow and laggy, it furstrated me but the app its finished. Hope we can improve
+We had to plan what to do each day to finish on time, and the trial of 30 days already expired in our main computers so I could only work at classes, until the
+last days, when I discovered that I could use a virtual machine to use 3dVista, it was slow and laggy and it frustrated me, but the app is finished. Hope we can improve
 it in the future.
 
-## Conclusions, opinions and reflexions
+## Conclusions, opinions and reflections
 
 They were right that we needed to learn how to use 3dVista and not just become better at unity, I had to use a lot my mind to figure out how to use sql in javascript
 and how to make the interfaces with just some webpage squares. So I think we really learned a lot and we are so prepared for the next challenges, hope it goes even better
